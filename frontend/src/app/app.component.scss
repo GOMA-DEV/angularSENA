@@ -1,0 +1,8 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  --mat-toolbar-container-background-color: #12355b;
+  --mat-toolbar-container-text-color: #ffffff;
+  --mdc-text-button-label-text-color: #ffffff;
+}
