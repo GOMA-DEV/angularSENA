@@ -1,10 +1,80 @@
-table{
-    width: 100%;
-    tr{
-        width: 100%;
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #eef1f5;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #f9fafc;
+    color: #5b6475;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: #f9fbff;
+  }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+// En celular cada usuario se muestra como una ficha
+@media (max-width: 720px) {
+  .users-table {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
     }
-    th,td{
-        padding: 1rem;
-        border: 1px solid grey;
+
+    tbody,
+    tr,
+    td {
+      display: block;
+      width: 100%;
     }
+
+    tr {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #eef1f5;
+    }
+
+    td {
+      padding: 0.15rem 0;
+      border: 0;
+    }
+
+    td[data-label]::before {
+      content: attr(data-label) ": ";
+      color: #5b6475;
+      font-weight: 500;
+    }
+  }
+
+  .users-table .num,
+  .users-table .actions {
+    width: auto;
+    text-align: left;
+  }
 }
