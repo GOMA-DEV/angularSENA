@@ -1,0 +1,19 @@
+{
+  "name": "gestion-usuarios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CRUD de usuarios: interfaz en Angular y API REST en Node.js con Express. Guarda en MongoDB si se configura MONGODB_URI.",
+  "scripts": {
+    "api": "node api/index.js",
+    "front": "npm --prefix frontend start",
+    "build": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
