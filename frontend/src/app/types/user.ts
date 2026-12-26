@@ -1,8 +1,8 @@
-export default interface User{
-    _id?: string;
-   name: string;
-   email: string;
-   age: number;
-   address: string;
-   password: string;
+export default interface User {
+  _id?: string;
+  name: string;
+  email: string;
+  age: number;
+  address: string;
+  createdAt?: string;
 }
