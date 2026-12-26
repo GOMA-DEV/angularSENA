@@ -1,31 +1,77 @@
-<div class="shadow p-4 border">
-    <div class="flex justify-between p-4">
-    <h2 class="text-xl font-semibold">Users Data</h2>
-    <button mat-raised-button color="primary" routerLink="/users/add">Add User</button>
+<section class="grid gap-5">
+  <header class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-semibold leading-tight">Usuarios</h1>
+      @if (!loading() && !error()) {
+        <p class="mt-1 text-slate-600">{{ users().length }} {{ users().length === 1 ? 'usuario registrado' : 'usuarios registrados' }}</p>
+      }
     </div>
-    <table>
+    <a mat-flat-button routerLink="/usuarios/nuevo">
+      <mat-icon>person_add</mat-icon>
+      Nuevo usuario
+    </a>
+  </header>
+
+  @if (storage() === 'memory') {
+    <p class="flex items-center gap-2.5 rounded-lg bg-sky-50 px-4 py-3 text-sky-900" role="note">
+      <mat-icon class="shrink-0" aria-hidden="true">info</mat-icon>
+      <span>Modo demostración: los datos se guardan en la memoria del servidor y pueden reiniciarse.</span>
+    </p>
+  }
+
+  <mat-form-field class="w-full max-w-md" appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Buscar por nombre o correo</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput type="search" (input)="onSearch($event)">
+  </mat-form-field>
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Cargando usuarios"></mat-progress-bar>
+  } @else if (error()) {
+    <div class="grid justify-items-start gap-3 rounded-xl border border-dashed border-slate-300 bg-white p-8" role="alert">
+      <p>{{ error() }}</p>
+      <button mat-stroked-button type="button" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (users().length === 0) {
+    <div class="grid justify-items-start gap-3 rounded-xl border border-dashed border-slate-300 bg-white p-8">
+      <p>Todavía no hay usuarios.</p>
+      <a mat-flat-button routerLink="/usuarios/nuevo">Crear el primero</a>
+    </div>
+  } @else if (filtered().length === 0) {
+    <div class="rounded-xl border border-dashed border-slate-300 bg-white p-8">
+      <p>Ningún usuario coincide con «{{ query() }}».</p>
+    </div>
+  } @else {
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <table class="users-table">
         <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Age</th>
-                <th>Address</th>
-                <th>Option</th>
-            </tr>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Correo</th>
+            <th scope="col" class="num">Edad</th>
+            <th scope="col">Dirección</th>
+            <th scope="col"><span class="sr-only">Acciones</span></th>
+          </tr>
         </thead>
         <tbody>
-            @for (user of users; track $index){
-                <tr>
-                    <td>{{user.name }}</td>
-                    <td>{{user.email}}</td>
-                    <td>{{user.age}}</td>
-                    <td>{{user.address}}</td>
-                    <td>  <button mat-raised-button color="accent" class="mr-4">Edit</button>
-                            <button mat-raised-button color="warn">Delete</button>
-                    </td>
-                    
-                </tr>
-            }
+          @for (user of filtered(); track user._id) {
+            <tr>
+              <td class="font-medium" data-label="Nombre">{{ user.name }}</td>
+              <td data-label="Correo">{{ user.email }}</td>
+              <td class="num" data-label="Edad">{{ user.age }}</td>
+              <td data-label="Dirección">{{ user.address }}</td>
+              <td class="actions">
+                <a mat-icon-button [routerLink]="['/usuarios', user._id, 'editar']" [attr.aria-label]="'Editar a ' + user.name">
+                  <mat-icon>edit</mat-icon>
+                </a>
+                <button mat-icon-button type="button" (click)="confirmDelete(user)" [attr.aria-label]="'Eliminar a ' + user.name">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          }
         </tbody>
-    </table>
-</div>
+      </table>
+    </div>
+  }
+</section>
